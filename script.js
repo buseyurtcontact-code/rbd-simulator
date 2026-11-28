@@ -112,9 +112,13 @@ function renderNodes() {
       el.innerHTML = `<div class="node-title">${node.label}</div>`;
     }
 
-    el.addEventListener("pointerdown", e => {
+el.addEventListener("pointerdown", e => {
       if (e.target.classList.contains("port")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
       e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+
       selectedNodeId = node.id;
       updateInspector();
 
@@ -129,14 +133,20 @@ function renderNodes() {
         renderWires();
       }
 
-      function onMouseUp() {
-        window.removeEventListener("mousemove", onMouseMove);
-        window.removeEventListener("mouseup", onMouseUp);
-        render();
+      function finishDrag(ev) {
+        if (el.hasPointerCapture(ev.pointerId)) {
+          el.releasePointerCapture(ev.pointerId);
+        }
+        el.removeEventListener("pointermove", onPointerMove);
+        el.removeEventListener("pointerup", finishDrag);
+        el.removeEventListener("pointercancel", finishDrag);
+        renderWires();
+        updateInspector();
       }
 
-      window.addEventListener("mousemove", onMouseMove);
-      window.addEventListener("mouseup", onMouseUp);
+      el.addEventListener("pointermove", onPointerMove);
+      el.addEventListener("pointerup", finishDrag);
+      el.addEventListener("pointercancel", finishDrag);
     });
 
     const sides =
