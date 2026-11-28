@@ -136,6 +136,16 @@ body {
 
 .canvas-container {
   touch-action: none;
+  .canvas-container,
+.nodes-layer,
+.node,
+.block,
+.junction {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
   position: relative;
   flex: 1;
   background-color: var(--bg-canvas);
