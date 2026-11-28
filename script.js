@@ -112,15 +112,16 @@ function renderNodes() {
       el.innerHTML = `<div class="node-title">${node.label}</div>`;
     }
 
-    el.addEventListener("mousedown", e => {
+    el.addEventListener("pointerdown", e => {
       if (e.target.classList.contains("port")) return;
+      e.preventDefault();
       selectedNodeId = node.id;
       updateInspector();
 
       const startX = e.clientX - node.x;
       const startY = e.clientY - node.y;
 
-      function onMouseMove(ev) {
+      function onPointerMove(ev) {
         node.x = Math.max(10, ev.clientX - startX);
         node.y = Math.max(10, ev.clientY - startY);
         el.style.left = node.x + "px";
