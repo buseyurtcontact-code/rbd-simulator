@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Güvenilirlik Blok Diyagramı (RBD) Simülatörü</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <h1>RBD Simülatörü</h1>
+      <span class="badge">Ayrıştırma & Düğüm Analizi</span>
+    </div>
+
+    <div class="controls">
+      <button id="btn-add-block" class="btn primary">+ Blok Ekle</button>
+      <button id="btn-add-junction" class="btn junction-btn">+ Düğüm (Nokta)</button>
+      <button id="btn-dir-mode" class="btn toggle-btn" title="Kabloların tek yönlü ok mu yoksa çift yönlü mü olacağını seçin">Bağlantı: Çift Yönlü</button>
+      <button id="btn-tpl-bridge" class="btn">Klasik Köprü (Düğümlü)</button>
+      <button id="btn-tpl-double" class="btn">Çift Köprülü Merdiven</button>
+      <button id="btn-clear" class="btn danger">Temizle</button>
+    </div>
+
+    <div class="actions">
+      <button id="btn-calc" class="btn success">Sistemi Hesapla (R_sys)</button>
+      <button id="btn-sim" class="btn warning">Rastgele Arıza Testi</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="canvas-container" class="canvas-container">
+      <svg id="wires-layer" class="wires-layer">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+          </marker>
+          <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
+          </marker>
+        </defs>
+      </svg>
+      <div id="nodes-layer" class="nodes-layer"></div>
+    </div>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Sistem Sonucu</h2>
+        <div class="metric-box">
+          <span class="metric-label">Sistem Güvenilirliği (R_sys)</span>
+          <span id="res-reliability" class="metric-value">—</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Arıza Olasılığı (F_sys = 1 - R_sys)</span>
+          <span id="res-unreliability" class="metric-value secondary">—</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Minimal Yol (Path) Sayısı</span>
+          <span id="res-paths" class="metric-value small">—</span>
+        </div>
+        <div id="sim-status" class="sim-status hidden"></div>
+      </section>
+
+      <section class="panel" id="inspector-panel">
+        <h2>Seçili Bileşen</h2>
+        <p id="inspector-empty" class="muted">Düzenlemek için bir bloğa veya düğüme tıklayın.</p>
+        
+        <div id="inspector-form" class="hidden">
+          <label>
+            Bileşen Etiketi:
+            <input type="text" id="inp-label" />
+          </label>
+          <div id="block-only-fields">
+            <label>
+              Güvenilirlik (R_i): <strong id="inp-rel-val">0.90</strong>
+              <input type="range" id="inp-rel-range" min="0" max="1" step="0.01" value="0.90" />
+              <input type="number" id="inp-rel-num" min="0" max="1" step="0.01" value="0.90" />
+            </label>
+            <button id="btn-decompose" class="btn primary full">Seçili Bloğa Göre Böl (x_i)</button>
+            <div id="decomp-result" class="decomp-box hidden"></div>
+          </div>
+          <p id="junction-note" class="muted hidden" style="margin-bottom:8px;">
+            Bu bir tel bağlantı düğümüdür (R = 1.00, arıza yapmaz).
+          </p>
+          <button id="btn-delete-node" class="btn danger full">Sil</button>
+        </div>
+      </section>
+
+      <section class="panel help">
+        <h3>Yeni Özellikler</h3>
+        <ul>
+          <li><strong>+ Düğüm (Nokta):</strong> İki blok arasındaki kablonun ortasına T-bağlantı düğümü ekler.</li>
+          <li><strong>Bağlantı Yönü:</strong> Tek yönlü ok (örneğin yukarıdan aşağıya köprü) veya çift yönlü kablo seçebilirsiniz.</li>
+          <li><strong>Kablo Silme:</strong> Kablonun üzerine tıklamanız yeterlidir.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
