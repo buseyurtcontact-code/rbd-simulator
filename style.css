@@ -135,6 +135,7 @@ body {
 }
 
 .canvas-container {
+  touch-action: none;
   position: relative;
   flex: 1;
   background-color: var(--bg-canvas);
