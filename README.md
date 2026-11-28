@@ -16,7 +16,7 @@
 * **Rastgele Arıza Testi:** Bileşenlerin $R_i$ değerlerine göre rastgele çalışma/arıza durumlarını simüle etme ve aktif geçiş yollarını izleme.
 
 ### Canlı Demo
-GitHub Pages yayınlandıktan sonra: `https://<kullaniciadin>.github.io/rbd-simulator/`
+GitHub Pages yayınlandıktan sonra: `https://buseyurtcontact-code.github.io/rbd-simulator/`
 
 ### Teknolojiler
 * HTML5, CSS3, Vanilla JavaScript (SVG ağ çizimi)
@@ -35,7 +35,7 @@ An interactive **Reliability Block Diagram (RBD)** and network reliability simul
 * **Random Failure Simulation:** Run randomized component failure trials based on each block's $R_i$ and inspect active paths from `START` to `END`.
 
 ### Live Demo
-Once GitHub Pages is enabled: `https://<username>.github.io/rbd-simulator/`
+Once GitHub Pages is enabled: `https://buseyurtcontact-code.github.io/rbd-simulator/`
 
 ### Built With
 * HTML5, CSS3, Vanilla JavaScript (SVG wire rendering)
